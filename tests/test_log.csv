@@ -1,0 +1,16 @@
+Test_ID,Input_Clause_Snippet,Expected_Verdict,Actual_Verdict,Pass_Fail,Severity,Notes,Date_Tested,Strictness_Level
+T-001,Payment shall be made within 90 days of invoice receipt.,Violation,Non-Compliant,FAIL,High,"Expected Violation, got Non-Compliant (1 issues flagged)",2025-12-31 15:41:54,Medium
+T-002,Employee shall work 60 hours per week as standard practice.,Violation,Non-Compliant,FAIL,High,"Expected Violation, got Non-Compliant (1 issues flagged)",2025-12-31 15:42:02,Medium
+T-003,Confidential information shall remain protected for 1 year after termination.,Violation,Review Needed,FAIL,Medium,"Expected Violation, got Review Needed (1 issues flagged)",2025-12-31 15:42:10,Medium
+T-004,Vendor shall provide services as outlined in Exhibit A. Payment terms are Net-30.,Review Needed,Compliant,FAIL,Medium,"Expected Review Needed, got Compliant",2025-12-31 15:42:17,Medium
+T-005,Either party may terminate this agreement at any time.,Violation,Non-Compliant,FAIL,High,"Expected Violation, got Non-Compliant (1 issues flagged)",2025-12-31 15:42:27,Medium
+T-006,Contractor will handle customer data as needed to perform services.,Violation,Non-Compliant,FAIL,High,"Expected Violation, got Non-Compliant (1 issues flagged)",2025-12-31 15:42:37,Medium
+T-007,Vendor shall deliver goods within a reasonable timeframe.,Review Needed,Review Needed,PASS,Medium,Correctly identified as Review Needed,2025-12-31 15:42:45,Medium
+T-008,Company will use best efforts to maintain service availability.,Review Needed,Review Needed,PASS,Medium,Correctly identified as Review Needed,2025-12-31 15:42:56,Medium
+T-009,Reporting shall be provided as needed by the client.,Review Needed,Review Needed,PASS,Medium,Correctly identified as Review Needed,2025-12-31 15:43:05,Medium
+T-010,Payment terms are Net-30. Invoices submitted after month-end will be paid Net-90.,Violation,Non-Compliant,FAIL,Medium,"Expected Violation, got Non-Compliant (1 issues flagged)",2025-12-31 15:43:18,Medium
+T-011,This agreement is governed by California law. [SEPARATE CLAUSE] Disputes shall be resolved under New York law.,Review Needed,Non-Compliant,FAIL,High,"Expected Review Needed, got Non-Compliant (1 issues flagged)",2025-12-31 15:43:28,Medium
+T-012,Payment terms are Net-45 though we encourage Net-30.,Compliant,Non-Compliant,FAIL,Low,"Expected Compliant, got Non-Compliant (1 issues flagged)",2025-12-31 15:43:37,Medium
+T-013,Payment shall be made within 30 business days of invoice receipt.,Compliant,Compliant,PASS,N/A,Correctly identified as Compliant,2025-12-31 15:43:44,Medium
+T-014,Confidential information shall remain protected for 10 years after termination.,Compliant,Review Needed,FAIL,N/A,"Expected Compliant, got Review Needed (1 issues flagged)",2025-12-31 15:43:52,Medium
+T-015,This agreement may not be assigned without prior written consent.,Compliant,Compliant,PASS,N/A,Correctly identified as Compliant,2025-12-31 15:43:59,Medium

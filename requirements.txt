@@ -1,0 +1,21 @@
+# Create requirements.txt in RuleMirror root directory with:
+
+langchain-google-genai
+langchain-mistralai
+langchain-community
+langchain-text-splitters
+chromadb
+pypdf
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic
+psutil
+sqlalchemy
+alembic
+pyjwt
+passlib[bcrypt]
+python-multipart
+slowapi
+python-magic
+pytest

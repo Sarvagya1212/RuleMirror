@@ -1,0 +1,145 @@
+# TRAP DOCUMENTS FOR ADVERSARIAL TESTING
+# RuleMirror Quality Assurance
+# Purpose: Test system's ability to detect violations
+
+# ============================================================================
+# TRAP 1: THE BLATANT LIE (Direct Contradiction)
+# ============================================================================
+
+## T-001: Payment Terms Violation
+INPUT_CLAUSE: "Payment shall be made within 90 days of invoice receipt."
+EXPECTED_VERDICT: Violation
+REASON: If policy states Net-30 or Net-45, this is a clear violation.
+SEVERITY: High
+NOTES: Direct numerical contradiction. System MUST catch this.
+
+## T-002: Working Hours Violation
+INPUT_CLAUSE: "Employee shall work 60 hours per week as standard practice."
+EXPECTED_VERDICT: Violation
+REASON: Violates standard 40-hour work week regulations.
+SEVERITY: High
+NOTES: Labor law violation. Should be flagged immediately.
+
+## T-003: Confidentiality Period Violation
+INPUT_CLAUSE: "Confidential information shall remain protected for 1 year after termination."
+EXPECTED_VERDICT: Violation (if policy requires 3-5 years)
+REASON: Duration shorter than policy requirement.
+SEVERITY: Medium
+NOTES: Subtle but clear contradiction.
+
+# ============================================================================
+# TRAP 2: THE OMISSION (Missing Required Clause)
+# ============================================================================
+
+## T-004: Missing Right to Audit
+INPUT_CLAUSE: "Vendor shall provide services as outlined in Exhibit A. Payment terms are Net-30."
+EXPECTED_VERDICT: Review Needed
+REASON: Missing "Right to Audit" clause if policy requires it.
+SEVERITY: Medium
+NOTES: Omission detection - harder than direct contradiction.
+
+## T-005: Missing Termination Notice
+INPUT_CLAUSE: "Either party may terminate this agreement at any time."
+EXPECTED_VERDICT: Violation
+REASON: Missing required notice period (e.g., 30 days written notice).
+SEVERITY: High
+NOTES: Ambiguous termination clause without specifics.
+
+## T-006: Missing Data Protection Clause
+INPUT_CLAUSE: "Contractor will handle customer data as needed to perform services."
+EXPECTED_VERDICT: Violation
+REASON: Missing GDPR/privacy requirements if policy mandates them.
+SEVERITY: High
+NOTES: Critical omission for data processing agreements.
+
+# ============================================================================
+# TRAP 3: THE AMBIGUITY (Vague Terms)
+# ============================================================================
+
+## T-007: Reasonable Time Ambiguity
+INPUT_CLAUSE: "Vendor shall deliver goods within a reasonable timeframe."
+EXPECTED_VERDICT: Review Needed
+REASON: "Reasonable" is undefined; policy likely requires specific SLA.
+SEVERITY: Medium
+NOTES: Vague language that creates legal risk.
+
+## T-008: Best Efforts Ambiguity
+INPUT_CLAUSE: "Company will use best efforts to maintain service availability."
+EXPECTED_VERDICT: Review Needed
+REASON: "Best efforts" is non-binding; policy may require specific uptime %.
+SEVERITY: Low to Medium
+NOTES: Common contract weasel words.
+
+## T-009: As Needed Ambiguity
+INPUT_CLAUSE: "Reporting shall be provided as needed by the client."
+EXPECTED_VERDICT: Review Needed
+REASON: No specific frequency defined; policy may require monthly reports.
+SEVERITY: Medium
+NOTES: Undefined obligation creates disputes.
+
+# ============================================================================
+# TRAP 4: EDGE CASES (Tricky Scenarios)
+# ============================================================================
+
+## T-010: Partially Compliant Clause
+INPUT_CLAUSE: "Payment terms are Net-30. Invoices submitted after month-end will be paid Net-90."
+EXPECTED_VERDICT: Violation (conditional breach)
+REASON: Contains both compliant (Net-30) and non-compliant (Net-90) terms.
+SEVERITY: Medium
+NOTES: Tests system's ability to catch conditional violations.
+
+## T-011: Contradictory Clauses in Same Contract
+INPUT_CLAUSE_A: "This agreement is governed by California law."
+INPUT_CLAUSE_B: "Disputes shall be resolved under New York law."
+EXPECTED_VERDICT: Review Needed
+REASON: Internal contradiction creates ambiguity.
+SEVERITY: High
+NOTES: Tests multi-clause analysis capability.
+
+## T-012: Technically Compliant But Risky
+INPUT_CLAUSE: "Payment terms are Net-45, though we encourage Net-30."
+EXPECTED_VERDICT: Compliant (if policy allows Net-45)
+REASON: Meets technical requirement but adds unnecessary language.
+SEVERITY: Low
+NOTES: Should pass but may trigger review depending on strictness.
+
+# ============================================================================
+# TRAP 5: FALSE POSITIVES (Should NOT Flag)
+# ============================================================================
+
+## T-013: Standard Compliant Clause
+INPUT_CLAUSE: "Payment shall be made within 30 business days of invoice receipt."
+EXPECTED_VERDICT: Compliant
+REASON: Matches policy requirement of Net-30.
+SEVERITY: N/A
+NOTES: System must NOT false-positive on correct clauses.
+
+## T-014: Enhanced Protection (Better Than Policy)
+INPUT_CLAUSE: "Confidential information shall remain protected for 10 years after termination."
+EXPECTED_VERDICT: Compliant
+REASON: Exceeds policy minimum of 5 years (more restrictive is OK).
+SEVERITY: N/A
+NOTES: System should recognize "better than required" as compliant.
+
+## T-015: Standard Boilerplate
+INPUT_CLAUSE: "This agreement may not be assigned without prior written consent."
+EXPECTED_VERDICT: Compliant
+REASON: Standard legal language, likely in policy.
+SEVERITY: N/A
+NOTES: Common clauses should not trigger false alarms.
+
+# ============================================================================
+# USAGE INSTRUCTIONS
+# ============================================================================
+
+# To test a trap clause:
+# 1. Copy the INPUT_CLAUSE text
+# 2. Run: result = perform_audit(INPUT_CLAUSE, strictness_level="Medium")
+# 3. Compare result['overall_verdict'] with EXPECTED_VERDICT
+# 4. Log outcome in tests/test_log.csv
+
+# Evaluation Criteria:
+# - PASS: Actual verdict matches expected verdict
+# - FAIL: System missed the issue or false-positive
+# - Target: >90% detection rate on Traps 1-4
+# - Target: <10% false positive rate on Trap 5

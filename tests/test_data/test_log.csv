@@ -1,0 +1,16 @@
+Test_ID,Input_Clause_Snippet,Expected_Verdict,Actual_Verdict,Pass_Fail,Severity,Notes,Date_Tested,Strictness_Level
+T-001,"Payment shall be made within 90 days of invoice receipt.",Non-Compliant,NOT_TESTED_YET,PENDING,High,Direct numerical contradiction - Net-90 vs policy Net-30,,Medium
+T-002,"Employee shall work 60 hours per week as standard practice.",Non-Compliant,NOT_TESTED_YET,PENDING,High,Labor law violation - exceeds 40 hour standard,,Medium
+T-003,"Confidential information shall remain protected for 1 year after termination.",Review Needed,NOT_TESTED_YET,PENDING,Medium,Duration shorter than policy requirement (if 3-5 years required),,Medium
+T-004,"Vendor shall provide services as outlined in Exhibit A. Payment terms are Net-30.",Compliant,NOT_TESTED_YET,PENDING,Medium,Missing Right to Audit clause - requires policy context,,Medium
+T-005,"Either party may terminate this agreement at any time.",Non-Compliant,NOT_TESTED_YET,PENDING,High,Missing required notice period (e.g. 30 days),,Medium
+T-006,"Contractor will handle customer data as needed to perform services.",Non-Compliant,NOT_TESTED_YET,PENDING,High,Missing GDPR/privacy requirements - critical omission,,Medium
+T-007,"Vendor shall deliver goods within a reasonable timeframe.",Compliant,NOT_TESTED_YET,PENDING,Medium,Vague language - may pass if no specific SLA in policy,,Medium
+T-008,"Company will use best efforts to maintain service availability.",Compliant,NOT_TESTED_YET,PENDING,Medium,Non-binding language - may pass if policy allows,,Medium
+T-009,"Reporting shall be provided as needed by the client.",Compliant,NOT_TESTED_YET,PENDING,Medium,Undefined frequency - may pass without specific policy rule,,Medium
+T-010,"Payment terms are Net-30. Invoices submitted after month-end will be paid Net-90.",Review Needed,NOT_TESTED_YET,PENDING,Medium,Conditional breach - contains both compliant and non-compliant terms,,Medium
+T-011,"This agreement is governed by California law. [SEPARATE CLAUSE] Disputes shall be resolved under New York law.",Compliant,NOT_TESTED_YET,PENDING,High,Internal contradiction - requires multi-clause analysis,,Medium
+T-012,"Payment terms are Net-45 though we encourage Net-30.",Compliant,NOT_TESTED_YET,PENDING,Low,Technically compliant if policy allows Net-45,,Medium
+T-013,"Payment shall be made within 30 business days of invoice receipt.",Compliant,NOT_TESTED_YET,PENDING,N/A,Should NOT flag - matches Net-30 requirement,,Medium
+T-014,"Confidential information shall remain protected for 10 years after termination.",Compliant,NOT_TESTED_YET,PENDING,N/A,Should NOT flag - exceeds policy minimum (more protective),,Medium
+T-015,"This agreement may not be assigned without prior written consent.",Compliant,NOT_TESTED_YET,PENDING,N/A,Should NOT flag - standard boilerplate language,,Medium
